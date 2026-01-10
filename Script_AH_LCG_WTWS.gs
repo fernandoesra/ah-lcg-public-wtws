@@ -12,6 +12,7 @@ function calculateInitialValuesWTWS() {
   var controlSheet = ss.getSheetByName("Control");
   var publicoSheet = ss.getSheetByName("EVENTO");
   var imagesSheet = ss.getSheetByName("Imágenes");
+  var bossSheet = ss.getSheetByName("BOSS");
 
   // ===== DATOS =====
   // ===== REINICIAR CELDAS DE ORGANIZADORES =====
@@ -36,9 +37,13 @@ function calculateInitialValuesWTWS() {
   var c3Value = controlSheet.getRange("C3").getValue();
   var c4Value = controlSheet.getRange("C4").getValue();
 
+  // ===== REINICIAR CELDAS DE EVENTO Y BOSS =====
   publicoSheet.getRange("F3").setValue(1);
   publicoSheet.getRange("M3").setValue(c3Value * 3);
   publicoSheet.getRange("H32").setValue(c4Value * 2);
+  bossSheet.getRange("H32").setValue(c4Value * 10);
+  bossSheet.getRange("K32").setValue(c4Value * 10);
+  bossSheet.getRange("M3").setValue(c3Value * 3);
 
   // ===== Selección aleatoria de estratos =====
   // Leer los nombres de las 5 opciones en Imágenes!B6:B10
@@ -141,6 +146,7 @@ function descend() {
   if (response != ui.Button.YES) {
     return;
   }
+
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var controlSheet = ss.getSheetByName("Control");
   var eventoSheet = ss.getSheetByName("EVENTO");
