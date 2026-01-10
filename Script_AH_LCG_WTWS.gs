@@ -14,17 +14,25 @@ function calculateInitialValuesWTWS() {
   var imagesSheet = ss.getSheetByName("Imágenes");
 
   // ===== DATOS =====
-    // ===== REINICIAR CELDAS DE ORGANIZADORES =====
-    // Escribe aquí el array de celdas a reiniciar (ejemplo: ["M10", "M13", "M16", "S10", "S13", "S16", ...])
-    var organizerCells = [
-      "M10", "M13", "M16", // Organizador 1
-      "S10", "S13", "S16", // Organizador 2
-      "M21", "M24", "M27", // Organizador 3
-      "S21", "S24", "S27"  // Organizador 4
-    ];
-    organizerCells.forEach(function(cell) {
-      controlSheet.getRange(cell).setValue(0);
-    });
+  // ===== REINICIAR CELDAS DE ORGANIZADORES =====
+  // Escribe aquí el array de celdas a reiniciar (ejemplo: ["M10", "M13", "M16", "S10", "S13", "S16", ...])
+  var organizerCells = [
+    "M10",
+    "M13",
+    "M16", // Organizador 1
+    "S10",
+    "S13",
+    "S16", // Organizador 2
+    "M21",
+    "M24",
+    "M27", // Organizador 3
+    "S21",
+    "S24",
+    "S27", // Organizador 4
+  ];
+  organizerCells.forEach(function (cell) {
+    controlSheet.getRange(cell).setValue(0);
+  });
   var c3Value = controlSheet.getRange("C3").getValue();
   var c4Value = controlSheet.getRange("C4").getValue();
 
@@ -186,6 +194,8 @@ function descend() {
     imageUrl = imagesSheet.getRange(valorCelda).getValue();
   }
   insertarImagenConFormula(eventoSheet, "B10:G28", imageUrl);
+  var deepCell = eventoSheet.getRange("F3");
+  deepCell.setValue(deepCell.getValue() + 1);
 }
 
 function ascend() {
@@ -250,6 +260,8 @@ function ascend() {
     imageUrl = imagesSheet.getRange(valorCelda).getValue();
   }
   insertarImagenConFormula(eventoSheet, "B10:G28", imageUrl);
+  var deepCell = eventoSheet.getRange("F3");
+  deepCell.setValue(deepCell.getValue() - 1);
 }
 
 function insertarImagenConFormula(sheet, rangoDestino, imageUrl) {
@@ -372,7 +384,7 @@ function addHorrorToScenarioManager1() {
   var damageForBoss = "M16";
   addHorrorToScenario(horrorForComplications);
 }
-function addHorrorToScenario2() {
+function addHorrorToScenarioManager2() {
   var horrorForComplications = "M21";
   var cluesForAct = "M24";
   var damageForBoss = "M27";
